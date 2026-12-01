@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.12)
 
-project(ftpd VERSION 3.3.5)
+project(ftpd VERSION 3.3.6)
 
 set(FTPD_PATCH "")
 
@@ -315,7 +315,7 @@ elseif(NINTENDO_3DS)
 
 	ctr_generate_smdh(${FTPD_TARGET}.smdh
 		NAME "${PROJECT_NAME} pro"
-		DESCRIPTION "v${PROJECT_VERSION}${FTPD_PATCH}"
+		DESCRIPTION "FTP server with HOME saves v${PROJECT_VERSION}${FTPD_PATCH}"
 		AUTHOR "(c) 2026 Michael Theall, Dave Murphy, TuxSH"
 		ICON meta/icon.png
 	)

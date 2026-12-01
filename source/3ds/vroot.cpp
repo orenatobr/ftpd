@@ -50,7 +50,7 @@ struct Mount
 	u32 dataSize;
 	/// \brief Whether the mount shows up as a folder in "/" (the SD card is the root itself)
 	bool folder;
-	/// \brief HOME save: mounted only when R is held at launch, and writes need an explicit commit
+	/// \brief HOME save: writes need an explicit commit, and it is released while the app is suspended
 	bool save;
 	/// \brief Whether the archive was mounted successfully
 	bool mounted;
@@ -376,24 +376,16 @@ bool vroot::init ()
 	// without the matching filesystem access rights is refused by fs:USER
 	s_mounts[0].mounted = true;
 
-	// the HOME saves are writable over anonymous FTP, so they are opt-in: hold R while launching
-	hidScanInput ();
-	auto const saves = (hidKeysHeld () & KEY_R) != 0;
-
 	for (std::size_t i = 1; i < s_mounts.size (); ++i)
 	{
 		auto &mount = s_mounts[i];
-		if (mount.save && !saves)
-			continue;
-
 		auto const path = mount.dataSize == 0
 		                      ? fsMakePath (PATH_EMPTY, "")
 		                      : FS_Path{PATH_BINARY, mount.dataSize, mount.data.data ()};
 		mount.mounted = R_SUCCEEDED (archiveMount (mount.id, path, mount.name));
 	}
 
-	if (saves)
-		probeSaves ();
+	probeSaves ();
 
 	return true;
 }
