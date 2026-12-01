@@ -45,7 +45,7 @@ void resume ();
 /// \param name_ Folder name (e.g. "ctrnand")
 bool mounted (std::string_view name_);
 
-/// \brief Whether a folder is a HOME save archive (opt-in, writes need a commit)
+/// \brief Whether a folder is a HOME save archive (writes need a commit)
 /// \param name_ Folder name (e.g. "homesys")
 bool isSave (std::string_view name_);
 
