@@ -8,7 +8,7 @@ RomFs:
 
 TitleInfo:
   Category                : Application
-  UniqueId                : 0xF7DF1
+  UniqueId                : 0xF7DF2
 
 Option:
   UseOnSD                 : true # true if App is to be installed to SD
@@ -28,33 +28,35 @@ AccessControlInfo:
   ReleaseKernelMinor            : "33" 
 
   # ExtData
-  UseExtSaveData                : false # enables ExtData       
-  #ExtSaveDataId                : 0x300 # only set this when the ID is different to the UniqueId
+  UseExtSaveData                : true # enables ExtData       
+  # HOME Menu (EUR) layout saves: SaveData.dat is SD extdata 0x98 (declared as the app's own
+  # ExtData so it is writable) and Launcher.dat is system save 0x00020098
+  ExtSaveDataId                 : 0x98
+  SystemSaveDataId1             : 0x00020098
 
   # FS:USER Archive Access Permissions
   # Uncomment as required
   FileSystemAccess:
-   #- CategorySystemApplication
-   #- CategoryHardwareCheck
+   - CategorySystemApplication
+   - CategoryHardwareCheck
    - CategoryFileSystemTool
-   #- Debug
-   #- TwlCardBackup
+   - TwlCardBackup
    - TwlNandData
-   #- Boss
+   - Boss
    - DirectSdmc
-   #- Core
+   - Core
    - CtrNandRo
    - CtrNandRw
    - CtrNandRoWrite
-   #- CategorySystemSettings
-   #- CardBoard
-   #- ExportImportIvs
+   - CategorySystemSettings
+   - CardBoard
+   - ExportImportIvs
    - DirectSdmcWrite
-   #- SwitchCleanup
-   #- SaveDataMove
-   #- Shop
-   #- Shell
-   #- CategoryHomeMenu
+   - SwitchCleanup
+   - SaveDataMove
+   - Shop
+   - Shell
+   - CategoryHomeMenu
 
   # Process Settings
   MemoryType                    : Application # Application/System/Base
